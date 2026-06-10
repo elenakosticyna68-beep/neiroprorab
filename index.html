@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нейропроработка финансов — Елена Браун</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple-50: #f3f0ff;
+    --purple-100: #e5deff;
+    --purple-200: #c9bbff;
+    --purple-400: #9b7ff4;
+    --purple-600: #6c47d6;
+    --purple-800: #3d1fa8;
+    --lavender: #ede8ff;
+    --soft-bg: #f8f6ff;
+    --card-bg: #ffffff;
+    --text-main: #1a1535;
+    --text-muted: #6b6589;
+    --text-light: #9b96b8;
+    --border: rgba(108,71,214,0.15);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--soft-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(155deg, #ede8ff 0%, #f8f6ff 50%, #e8eeff 100%);
+    padding: 60px 20px 56px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(155,127,244,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 240px; height: 240px;
+    background: radial-gradient(circle, rgba(108,71,214,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; }
+
+  .hero-photo {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    object-fit: cover; object-position: top;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 24px rgba(108,71,214,0.22);
+    margin-bottom: 20px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--purple-600);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: rgba(108,71,214,0.1);
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text-main);
+    margin-bottom: 16px;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--purple-600);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 440px;
+    margin: 0 auto;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 52px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--purple-600);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .section h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    color: var(--text-main);
+  }
+
+  /* PAIN LIST */
+  .pain-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    background: white;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    border: 1px solid var(--border);
+  }
+  .pain-list li .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--purple-400);
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  /* WHAT HAPPENS */
+  .what-text {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+  .what-text:last-child { margin-bottom: 0; }
+
+  /* RESULT CARDS */
+  .result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .result-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+  }
+  .result-card .rc-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--purple-400);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .result-card .rc-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-main);
+    line-height: 1.5;
+  }
+
+  /* TARIFF */
+  .tariff-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .tariff {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px 22px;
+    display: flex;
+    flex-direction: column;
+  }
+  .tariff.featured {
+    background: linear-gradient(145deg, #f3f0ff 0%, #e8eeff 100%);
+    border: 2px solid var(--purple-400);
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--purple-600);
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+  .tariff h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: var(--text-main);
+  }
+  .tariff .price {
+    font-size: 26px;
+    font-weight: 600;
+    color: var(--purple-600);
+    margin: 12px 0;
+  }
+  .tariff .tdesc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .tariff ul {
+    list-style: none;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+  .tariff ul li {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 6px 0;
+    display: flex;
+    gap: 9px;
+    line-height: 1.5;
+    border-bottom: 1px solid rgba(108,71,214,0.08);
+  }
+  .tariff ul li:last-child { border-bottom: none; }
+  .tariff ul li::before {
+    content: "✓";
+    color: var(--purple-600);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .btn {
+    display: block;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--purple-600);
+    color: white;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--purple-400);
+    color: var(--purple-600);
+  }
+  .btn-outline:hover { background: var(--purple-50); }
+
+  /* REVIEWS */
+  .review {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .review::before {
+    content: '\201C';
+    position: absolute;
+    top: 14px; left: 20px;
+    font-size: 48px;
+    color: var(--purple-200);
+    line-height: 1;
+    font-family: Georgia, serif;
+  }
+  .review-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    padding-top: 16px;
+  }
+  .review-author {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  /* ABOUT */
+  .about-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  .about-photo {
+    width: 96px; height: 120px;
+    object-fit: cover; object-position: top;
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+    border: 2px solid var(--purple-100);
+  }
+  .about-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 8px;
+  }
+  .about-body {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  /* CTA */
+  .cta-section {
+    background: linear-gradient(145deg, #6c47d6 0%, #9b7ff4 100%);
+    padding: 56px 20px;
+    text-align: center;
+  }
+  .cta-section h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .cta-section p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 28px;
+    line-height: 1.65;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .btn-white {
+    display: inline-block;
+    background: white;
+    color: var(--purple-600);
+    font-size: 15px;
+    font-weight: 600;
+    padding: 15px 36px;
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s, transform 0.1s;
+  }
+  .btn-white:hover { opacity: 0.93; }
+  .btn-white:active { transform: scale(0.98); }
+
+  /* FOOTER */
+  footer {
+    background: white;
+    padding: 32px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-legal {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+  .footer-legal a {
+    color: var(--purple-600);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--text-light);
+  }
+  .footer-copy a { color: var(--purple-600); text-decoration: none; }
+
+  /* MOBILE */
+  @media (max-width: 520px) {
+    .hero h1 { font-size: 22px; }
+    .tariff-grid, .result-grid { grid-template-columns: 1fr; }
+    .about-row { flex-direction: column; }
+    .about-photo { width: 80px; height: 100px; }
+    .section { padding: 40px 20px; }
+    .hero { padding: 48px 20px 44px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <img class="hero-photo" src="photo.jpg" alt="Елена Браун">
+    <div class="eyebrow">Елена Браун · квантовый и нейропсихолог</div>
+    <h1>Нейропроработка финансов:<br><em>найти и убрать то,<br>что перекрывает деньги</em></h1>
+    <p class="hero-sub">Видеозапись глубинной практики. Пройти можно в любое время, в своём темпе. Доступ навсегда.</p>
+  </div>
+</section>
+
+<!-- БОЛИ -->
+<section class="section" style="background: var(--soft-bg);">
+  <div class="container">
+    <div class="section-label">Узнаёшь себя?</div>
+    <h2>Это про тебя?</h2>
+    <ul class="pain-list">
+      <li><span class="dot"></span>Доход стоит на месте — хотя делаешь всё «правильно»</li>
+      <li><span class="dot"></span>Деньги приходят и сразу уходят, сколько бы их ни было</li>
+      <li><span class="dot"></span>Внутри ощущение, что большие деньги — «не для меня» или «не заслужила»</li>
+      <li><span class="dot"></span>Страх называть цену, просить, брать</li>
+      <li><span class="dot"></span>Чувство вины за желание зарабатывать больше</li>
+      <li><span class="dot"></span>Всё уже проработала — а воз и ныне там</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ЧТО ПРОИСХОДИТ -->
+<section class="section" style="background: white;">
+  <div class="container">
+    <div class="section-label">Как это работает</div>
+    <h2>Что происходит на практике</h2>
+    <p class="what-text">Мы идём туда, где деньги перестали течь — к корню, а не к симптому. Это не медитация и не аффирмации. Это работа с нервной системой, бессознательным и родовыми программами, которые определяют твоё отношение к деньгам прямо сейчас.</p>
+    <p class="what-text">Тело не обманешь — на практике люди чувствуют тяжесть, которую несли годами, и выходят с ощущением лёгкости и прилива сил. Это не метафора.</p>
+  </div>
+</section>
+
+<!-- РЕЗУЛЬТАТЫ -->
+<section class="section" style="background: var(--soft-bg);">
+  <div class="container">
+    <div class="section-label">После практики</div>
+    <h2>Что меняется</h2>
+    <div class="result-grid">
+      <div class="result-card">
+        <div class="rc-label">Отношение к деньгам</div>
+        <div class="rc-value">Деньги перестают пугать — появляется живой контакт с ними</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Внутренний запрет</div>
+        <div class="rc-value">Уходит ощущение «мне нельзя» и вина за желание больше</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Поток</div>
+        <div class="rc-value">Клиенты, проекты, возможности начинают приходить иначе</div>
+      </div>
+      <div class="result-card">
+        <div class="rc-label">Состояние</div>
+        <div class="rc-value">Меньше тревоги, больше опоры и ясности в решениях</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ТАРИФЫ -->
+<section class="section" style="background: white;">
+  <div class="container">
+    <div class="section-label">Форматы</div>
+    <h2>Выбери свой вариант</h2>
+    <div class="tariff-grid">
+      <div class="tariff">
+        <h3>Самостоятельный</h3>
+        <div class="price">4 999 ₽</div>
+        <p class="tdesc">Для тех, кто хочет пройти практику в своём темпе и разобраться самостоятельно.</p>
+        <ul>
+          <li>2-часовая видеозапись нейропроработки</li>
+          <li>Инструкция по прохождению</li>
+          <li>Задание после практики</li>
+          <li>Доступ навсегда</li>
+        </ul>
+        <a class="btn btn-outline" href="https://payform.ru/3vbJinU" target="_blank">Оплатить 4 999 ₽</a>
+      </div>
+      <div class="tariff featured">
+        <span class="badge">Глубокая работа</span>
+        <h3>Глубокий</h3>
+        <div class="price">14 999 ₽</div>
+        <p class="tdesc">Для тех, кто хочет увидеть свой денежный сценарий и проработать именно свою точку блока.</p>
+        <ul>
+          <li>Всё из самостоятельного тарифа</li>
+          <li>Личная сессия с Еленой</li>
+          <li>Разбор твоего денежного сценария</li>
+          <li>Работа с твоей точкой: страх, вина, запрет, слив</li>
+          <li>Доступ навсегда</li>
+        </ul>
+        <a class="btn btn-primary" href="https://t.me/elenabraun_1" target="_blank">Написать в Telegram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="section" style="background: var(--soft-bg);">
+  <div class="container">
+    <div class="section-label">Отзывы</div>
+    <h2>Что говорят те, кто прошёл</h2>
+    <div class="review">
+      <p class="review-text">Зашла в практику с равнодушием к деньгам, страхом и ощущением чего-то абстрактного. Теперь чувствую деньги иначе — воспринимаю их как что-то живое и своё. Работа прошла сильно и глубоко, отношение поменялось быстро.</p>
+      <span class="review-author">Участница нейропрактики</span>
+    </div>
+    <div class="review">
+      <p class="review-text">На каждом этапе уходили всё глубже — в какие-то моменты так погружалась, что казалось, засыпаю. Потом мурашки, жар. Тело не обманешь. В финале — такое облегчение. Прилив сил. Вся усталость как рукой сняло.</p>
+      <span class="review-author">Участница нейропрактики</span>
+    </div>
+    <div class="review">
+      <p class="review-text">Пришла в состоянии нуля по деньгам и ощущения обречённости. Ухожу с пониманием, как и что делать. Появляется больше клиентов, работает сарафан, деньги перестали быть чем-то ненавистным — они стали инструментом, чистой энергией. Елена — высококлассный специалист.</p>
+      <span class="review-author">Клиент личного сопровождения</span>
+    </div>
+  </div>
+</section>
+
+<!-- ОБО МНЕ -->
+<section class="section" style="background: white;">
+  <div class="container">
+    <div class="section-label">Кто я</div>
+    <h2>Обо мне</h2>
+    <div class="about-row">
+      <img class="about-photo" src="photo.jpg" alt="Елена Браун">
+      <div>
+        <div class="about-name">Елена Браун</div>
+        <p class="about-body">Квантовый и нейропсихолог, экстрасенс. Работаю на стыке нейропсихологии и глубинной психологии — с тем, что не видно снаружи, но определяет всё.<br><br>
+        Помогаю находить корень проблемы в деньгах, отношениях, самочувствии — и убирать его, а не просто понимать. Моя сильная сторона — точная диагностика и реальный сдвиг в состоянии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Готова разобраться,<br>что именно мешает твоим деньгам?</h2>
+    <p>Выбери формат и начни прямо сейчас. Практику можно пройти в любое время — в своём темпе, столько раз, сколько нужно.</p>
+    <a class="btn-white" href="#tariffs" onclick="document.querySelector('.tariff-grid').scrollIntoView({behavior:'smooth'});return false;">Выбрать формат</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-legal">
+      Продолжая пользоваться сайтом, вы принимаете условия и соглашаетесь со следующими документами:
+      <a href="https://disk.yandex.ru/i/GvVlvKGdEwxuig" target="_blank">Оферта</a> ·
+      <a href="https://disk.yandex.ru/d/WQk2fUqZBdn2PQ" target="_blank">Политика конфиденциальности</a> ·
+      <a href="https://disk.yandex.ru/i/1emmJmu95YEaIw" target="_blank">Согласие на обработку данных</a> ·
+      <a href="https://disk.yandex.ru/i/9Y5K1cwyzgR6jQ" target="_blank">Согласие на рекламную рассылку</a>
+    </div>
+    <div class="footer-copy">© Елена Браун, 2025 · <a href="https://t.me/elenabraun_1" target="_blank">Telegram</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
